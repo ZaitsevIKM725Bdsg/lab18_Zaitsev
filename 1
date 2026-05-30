@@ -1,0 +1,88 @@
+#include <iostream>
+#include <windows.h>
+using namespace std;
+
+class Matrix3x3 {
+private:
+    int a[3][3];
+
+public:
+    Matrix3x3() {
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j)
+                a[i][j] = 0;
+    }
+
+    Matrix3x3(int init[3][3]) {
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j)
+                a[i][j] = init[i][j];
+    }
+
+    void show(const string& name) const {
+        cout << name << ":\n";
+        for (int i = 0; i < 3; ++i) {
+            for (int j = 0; j < 3; ++j)
+                cout << a[i][j] << "\t";
+            cout << endl;
+        }
+        cout << endl;
+    }
+
+    Matrix3x3 operator+(const Matrix3x3& other) const {
+        Matrix3x3 temp;
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j)
+                temp.a[i][j] = a[i][j] + other.a[i][j];
+        return temp;
+    }
+
+    bool operator==(const Matrix3x3& other) const {
+        for (int i = 0; i < 3; ++i)
+            for (int j = 0; j < 3; ++j)
+                if (a[i][j] != other.a[i][j])
+                    return false;
+        return true;
+    }
+};
+
+int main() {
+    SetConsoleCP(1251);
+    SetConsoleOutputCP(1251);
+
+    int data1[3][3] = {
+        {1, 2, 3},
+        {0, 1, 4},
+        {5, 6, 0}
+    };
+
+    int data2[3][3] = {
+        {2, 0, 1},
+        {3, 1, 0},
+        {4, 2, 1}
+    };
+
+    Matrix3x3 m1(data1);
+    Matrix3x3 m2(data2);
+
+    cout << "Initial matrices:\n";
+    m1.show("Matrix m1");
+    m2.show("Matrix m2");
+
+    Matrix3x3 sum = m1 + m2;
+    cout << "Sum of matrices (m1 + m2):\n";
+    sum.show("Sum");
+
+    cout << "Equality check:\n";
+    if (m1 == m2)
+        cout << "m1 == m2\n";
+    else
+        cout << "m1 != m2\n";
+
+    if (m1 == m1)
+        cout << "m1 == m1\n";
+    else
+        cout << "m1 != m1\n";
+
+    return 0;
+}
